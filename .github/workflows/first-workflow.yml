@@ -1,0 +1,31 @@
+
+name: My First GitHub Actions Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    name: Test GitHub Hosted Runner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display a welcome message
+        run: echo "Hello from GitHub Actions!"
+
+      - name: Display runner information
+        run: |
+          echo "Operating System:"
+          uname -a
+
+          echo "Current directory:"
+          pwd
+
+          echo "Repository:"
+          echo "$GITHUB_REPOSITORY"
+
+          echo "Branch:"
+          echo "$GITHUB_REF_NAME"
+
+      - name: Confirm successful execution
+        run: echo "My first GitHub Actions workflow completed successfully!"
